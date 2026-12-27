@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to **DO Focus** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-27
+
+### Added
+- Native Windows desktop application built with Tauri 2, React, TypeScript, Tailwind CSS, Rust, and bundled SQLite.
+- Strict, non-configurable **90-minute focus session** and **20-minute mandatory nap** timer state machine backed by UTC system timestamps and crash/sleep/wake recovery.
+- Session cancellation with explicit confirmation dialog, recorded separately with actual elapsed duration and never mixed into completed focus time.
+- Full Subject Management (add, rename, edit colour, delete with confirmation) preserving all historical session records via soft deletion and name/colour snapshots.
+- Main Dashboard following the **Precision Instrument** design system (Google Stitch Direction A) with live status indicator, calibrated circular ring timer, summary telemetry strip, weekly goal bar, subject breakdown, and recent sessions.
+- Dedicated Analytics page with Recharts visualizations (`7 Days`, `30 Days`, `All Time`), daily focus chart, subject distribution, weekly comparison, 12-week study consistency heatmap, and current/longest streaks.
+- Locally bundled harmonic completion chimes (`focus-complete.wav` and `nap-complete.wav`) played directly by the Rust backend so audio works even when minimized.
+- Native Windows desktop notifications, official Tauri autostart integration (`Launch DO Focus on Windows Startup`), window size/position persistence, single-instance guard, and NSIS/MSI installer configuration.
+- Local offline-only architecture with zero accounts, zero network calls, strict CSP, and minimal capability permissions.
+- Development-only accelerated testing mode (`DO_FOCUS_DEV_SCALE`, stripped in release builds).

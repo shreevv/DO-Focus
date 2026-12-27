@@ -1,0 +1,82 @@
+name: Release Windows Installer
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck frontend
+        run: npm run typecheck
+
+      - name: Run frontend tests
+        run: npm test
+
+      - name: Run Rust backend tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build Tauri 2 Windows installers (NSIS & MSI)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "DO Focus ${{ github.ref_name }} – Initial Stable Release"
+          releaseBody: |
+            ## DO Focus ${{ github.ref_name }}
+
+            A lightweight, offline-first Windows desktop productivity application built around an unbreakable **90-minute focus session** and a **mandatory 20-minute rest period**.
+
+            ### Installation
+            Download and run the NSIS installer (`DO.Focus_*_x64-setup.exe`) or the Windows Installer package (`DO.Focus_*_x64_en-US.msi`). Both create a Start Menu entry; NSIS also creates a **DO Focus** desktop shortcut.
+
+            ### System Requirements
+            - Windows 10 (1809+) or Windows 11 (64-bit)
+            - Microsoft Edge WebView2 Runtime (pre-installed on Windows 11)
+            - No account or internet connection required
+          releaseDraft: false
+          prerelease: false
+          includeDebug: false
+          args: --bundles nsis,msi
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: do-focus-windows-installers
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/do-focus.exe
+          if-no-files-found: error
+          retention-days: 30
