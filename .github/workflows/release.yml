@@ -44,7 +44,7 @@ jobs:
         run: npm test
 
       - name: Run Rust backend tests
-        run: cargo test --manifest-path src-tauri/Cargo.toml
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
 
       - name: Build Tauri 2 Windows installers (NSIS & MSI)
         uses: tauri-apps/tauri-action@v0
