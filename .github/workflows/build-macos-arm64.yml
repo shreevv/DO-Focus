@@ -1,0 +1,102 @@
+name: Build macOS Apple Silicon (ARM64)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Git tag / Release tag to build and attach macOS ARM64 assets to"
+        required: true
+        default: "v1.0.1"
+      runner:
+        description: "macOS ARM64 runner label (macos-15 or macos-26)"
+        required: false
+        default: "macos-15"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-arm64:
+    name: Build (macos-arm64 / ${{ inputs.runner }})
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout tag ${{ inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Confirm Apple Silicon architecture
+        run: uname -m
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable (aarch64-apple-darwin)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Cache Cargo dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: macos-arm64
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck & test frontend
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Run Rust backend tests (aarch64-apple-darwin)
+        env:
+          RUSTFLAGS: "-C target-cpu=apple-m1"
+        run: cargo test --manifest-path src-tauri/Cargo.toml --target aarch64-apple-darwin --lib
+
+      - name: Build Tauri 2 macOS ARM64 DMG and .app bundle
+        env:
+          RUSTFLAGS: "-C target-cpu=apple-m1"
+        run: npx tauri build --target aarch64-apple-darwin --bundles dmg,app
+
+      - name: Package DMG & .app.zip release assets
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          OUT="release-assets"
+          mkdir -p "$OUT"
+
+          DMG=$(ls src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg | head -n 1)
+          cp "$DMG" "$OUT/DO.Focus_${VERSION}_aarch64.dmg"
+
+          APP_DIR="src-tauri/target/aarch64-apple-darwin/release/bundle/macos/DO Focus.app"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_DIR" "$OUT/DO.Focus_${VERSION}_aarch64.app.zip"
+
+          ls -lh "$OUT"
+          shasum -a 256 "$OUT"/*
+
+      - name: Upload macOS ARM64 workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos-arm64
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach macOS ARM64 installers to GitHub Release ${{ inputs.tag }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload "${{ inputs.tag }}" release-assets/* --clobber
+          # Refresh SHA256SUMS.txt on the release to include macOS assets
+          mkdir -p sums-tmp
+          gh release download "${{ inputs.tag }}" -D sums-tmp --pattern "DO.Focus_*"
+          (cd sums-tmp && shasum -a 256 DO.Focus_* | sort -k2 > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          gh release upload "${{ inputs.tag }}" sums-tmp/SHA256SUMS.txt --clobber

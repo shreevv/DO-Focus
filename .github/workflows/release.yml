@@ -34,7 +34,7 @@ jobs:
             artifact_name: dist-windows-arm64
           - label: macos-arm64
             os: macos
-            runner: macos-latest
+            runner: macos-15
             target: aarch64-apple-darwin
             bundles: dmg,app
             rustflags: "-C target-cpu=apple-m1"
