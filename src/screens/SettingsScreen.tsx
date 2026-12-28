@@ -47,6 +47,16 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
   };
 
   const volumePct = Math.round((prefs?.soundVolume ?? 0.75) * 100);
+  const isMac = info?.platform === "macos";
+  const archLabel =
+    info?.arch === "aarch64" ? "ARM64" : info?.arch === "x86_64" ? "x64" : info?.arch ?? "";
+  const osName = isMac ? "macOS" : info?.platform === "linux" ? "Linux" : "Windows";
+  const startupLabel = isMac ? "Launch DO Focus on Login" : "Launch DO Focus on Windows Startup";
+  const notificationBadge = isMac
+    ? "Native macOS Notification"
+    : info?.platform === "linux"
+      ? "Desktop Notification"
+      : "Native Windows Toast";
 
   return (
     <div className="flex h-full flex-col bg-surface">
@@ -60,7 +70,8 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
           </span>
         </div>
         <span className="font-mono text-[12px] text-ink-variant">
-          DO Focus v{info?.version ?? "1.0.0"}
+          DO Focus v{info?.version ?? "1.0.1"}
+          {archLabel ? ` · ${osName} ${archLabel}` : ""}
         </span>
       </header>
 
@@ -77,32 +88,32 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
             </p>
           )}
 
-          {/* Windows Integration */}
+          {/* OS Integration */}
           <section className="overflow-hidden rounded-md border border-line bg-surface-card">
             <div className="border-b border-line bg-surface-low px-4 py-2">
               <h2 className="font-headline text-[13px] font-semibold text-ink">
-                Windows Integration
+                {osName} Integration
               </h2>
             </div>
             <div className="flex items-center justify-between gap-4 px-4 py-3">
               <div className="flex flex-col gap-0.5">
                 <span className="text-[13px] font-medium text-ink">
-                  Launch DO Focus on Windows Startup
+                  {startupLabel}
                 </span>
                 <span className="text-[12px] text-ink-variant">
                   Lightweight offline startup. Window size and position are remembered automatically.
                 </span>
               </div>
               <Switch
-                aria-label="Launch DO Focus on Windows Startup"
+                aria-label={startupLabel}
                 checked={prefs?.startupEnabled ?? false}
                 disabled={!prefs}
                 onCheckedChange={(checked) =>
                   void applyPatch(
                     { startupEnabled: checked },
                     checked
-                      ? "DO Focus will launch automatically on Windows startup."
-                      : "Windows startup launch disabled.",
+                      ? `DO Focus will launch automatically on ${isMac ? "login" : "Windows startup"}.`
+                      : `${isMac ? "Launch on login" : "Windows startup launch"} disabled.`,
                   )
                 }
               />
@@ -169,7 +180,7 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
                   <Bell className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.6} />
                   Desktop notifications
                 </span>
-                <span className="font-mono text-[11px] text-success">Native Windows Toast</span>
+                <span className="font-mono text-[11px] text-success">{notificationBadge}</span>
               </div>
             </div>
           </section>
@@ -201,7 +212,7 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </Button>
-                    <span className="w-16 text-center font-mono text-[12px] text-ink tabular-nums">
+                    <span className="w-20 whitespace-nowrap text-center font-mono text-[12px] text-ink tabular-nums">
                       {prefs?.dailyGoalSessions ?? 2} blocks
                     </span>
                     <Button
@@ -235,7 +246,7 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </Button>
-                    <span className="w-16 text-center font-mono text-[12px] text-ink tabular-nums">
+                    <span className="w-20 whitespace-nowrap text-center font-mono text-[12px] text-ink tabular-nums">
                       {prefs?.weeklyGoalSessions ?? 10} blocks
                     </span>
                     <Button
@@ -308,7 +319,7 @@ export default function SettingsScreen({ onPreferencesChanged }: SettingsScreenP
               <div className="flex items-center justify-between px-4 py-2.5">
                 <span className="text-ink">Application version</span>
                 <span className="font-mono text-[12px] text-ink-variant tabular-nums">
-                  v{info?.version ?? "1.0.0"}
+                  v{info?.version ?? "1.0.1"}
                 </span>
               </div>
             </div>

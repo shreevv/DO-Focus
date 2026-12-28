@@ -142,4 +142,6 @@ export interface AppInfo {
   version: string;
   dbPath: string;
   offlineOnly: boolean;
+  platform?: string;
+  arch?: string;
 }

@@ -170,7 +170,7 @@ pub fn update_preferences(
             manager.disable()
         };
         if let Err(e) = res {
-            return Err(format!("Failed to update Windows startup setting: {e}"));
+            return Err(format!("Failed to update startup setting: {e}"));
         }
     }
     state.db.update_preferences(&patch).map_err(String::from)
@@ -195,5 +195,7 @@ pub fn get_app_info(app: AppHandle) -> Result<serde_json::Value, String> {
         "version": version,
         "dbPath": db_path,
         "offlineOnly": true,
+        "platform": std::env::consts::OS,
+        "arch": std::env::consts::ARCH,
     }))
 }

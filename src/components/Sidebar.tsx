@@ -10,6 +10,7 @@ interface SidebarProps {
   phase: TimerPhase;
   remainingSeconds: number;
   devScaleActive: boolean;
+  platform?: string;
 }
 
 const NAV_ITEMS: { id: NavRoute; label: string; icon: typeof CircleDot }[] = [
@@ -25,7 +26,9 @@ export function Sidebar({
   phase,
   remainingSeconds,
   devScaleActive,
+  platform,
 }: SidebarProps) {
+  const osLabel = platform === "macos" ? "macOS" : platform === "linux" ? "Linux" : "Windows";
   return (
     <aside className="flex h-full w-[64px] shrink-0 flex-col justify-between border-r border-line bg-surface-low py-5 px-2.5 lg:w-[216px] lg:px-4">
       <div className="flex flex-col gap-7">
@@ -133,7 +136,7 @@ export function Sidebar({
           />
         </div>
         <span className="hidden text-[11px] text-ink-muted lg:inline">
-          Windows · Offline-first
+          {osLabel} · Offline-first
         </span>
       </div>
     </aside>

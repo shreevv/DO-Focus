@@ -23,6 +23,7 @@ export default function App() {
   const [subjects, setSubjects] = useState<SubjectWithStats[]>([]);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>("");
+  const [platform, setPlatform] = useState<string>("windows");
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
@@ -47,6 +48,12 @@ export default function App() {
 
   useEffect(() => {
     void loadData();
+    void api
+      .getAppInfo()
+      .then((info) => {
+        if (info.platform) setPlatform(info.platform);
+      })
+      .catch(() => {});
   }, [loadData]);
 
   const activeSubjects = subjects.filter((s) => s.isActive);
@@ -59,6 +66,7 @@ export default function App() {
         phase={timer.snapshot?.phase ?? "idle"}
         remainingSeconds={timer.remainingSeconds}
         devScaleActive={timer.snapshot?.devScaleActive ?? false}
+        platform={platform}
       />
 
       <main className="flex flex-1 min-w-0 flex-col overflow-hidden bg-surface">

@@ -59,6 +59,18 @@ pub fn run() {
             commands::preview_sound,
             commands::get_app_info,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running DO Focus");
+        .build(tauri::generate_context!())
+        .expect("error while building DO Focus")
+        .run(|app, event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = event {
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.unminimize();
+                    let _ = window.show();
+                    let _ = window.set_focus();
+                }
+            }
+            #[cfg(not(target_os = "macos"))]
+            let _ = (app, event);
+        });
 }

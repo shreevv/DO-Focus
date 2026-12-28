@@ -5,19 +5,19 @@
 <h1 align="center">DO Focus</h1>
 
 <p align="center">
-  A lightweight, offline-first Windows desktop productivity application built around an unbreakable <strong>90-minute deep focus session</strong> followed by a <strong>mandatory 20-minute recovery nap</strong>.
+  A lightweight, offline-first desktop productivity application built around an unbreakable <strong>90-minute deep focus session</strong> followed by a <strong>mandatory 20-minute recovery nap</strong>.
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-6B9AC4?style=flat-square&labelColor=10131A" />
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-6B9AC4?style=flat-square&labelColor=10131A" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.1-6B9AC4?style=flat-square&labelColor=10131A" />
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Win%20x64%20%C2%B7%20Win%20ARM64%20%C2%B7%20macOS%20ARM64-6B9AC4?style=flat-square&labelColor=10131A" />
   <img alt="Stack" src="https://img.shields.io/badge/built%20with-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20SQLite-68A883?style=flat-square&labelColor=10131A" />
   <img alt="Offline First" src="https://img.shields.io/badge/offline--first-no%20account%20required-C99A5B?style=flat-square&labelColor=10131A" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-A5ABBC?style=flat-square&labelColor=10131A" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><strong>⬇ Download DO Focus v1.0.0 for Windows</strong></a> ·
+  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><strong>⬇ Download DO Focus v1.0.1 (Windows &amp; macOS)</strong></a> ·
   <a href="#installation">Installation Guide</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
@@ -95,17 +95,33 @@ All screenshots below are captured directly from the running native Windows **DO
 ## Installation
 
 ### System Requirements
-- Windows 10 (1809+) or Windows 11 (64-bit)
-- Microsoft Edge WebView2 Runtime (pre-installed on Windows 11)
-- No account or internet connection required
+- **Windows:** Windows 10 (1809+) or Windows 11 — **x64** (Intel/AMD) or **ARM64** (Snapdragon / Surface). WebView2 Runtime is pre-installed on Windows 11.
+- **macOS:** macOS 12 (Monterey) or later — **Apple Silicon (M1–M4, ARM64)**.
+- No account or internet connection required.
 
-### Install from Release (Recommended)
-1. Open the [**Releases**](https://github.com/shreevv/DO-Focus/releases/latest) page and download the latest Windows installer:
-   - `DO Focus_1.0.0_x64-setup.exe` (NSIS installer, recommended — per-user install, creates Start Menu entry and **DO Focus** desktop shortcut)
-   - `DO Focus_1.0.0_x64_en-US.msi` (Windows Installer package)
-2. Run the installer and follow the prompts.
-3. Launch **DO Focus** from the **DO Focus** desktop shortcut or the Start Menu.
-4. *(Optional)* Open **Settings** inside DO Focus and enable **Launch DO Focus on Windows Startup**.
+### Download from Releases
+
+Open the [**Latest Release**](https://github.com/shreevv/DO-Focus/releases/latest) page and pick the build for your machine:
+
+| Platform | Architecture | Installation Wizard | Standalone App |
+| --- | --- | --- | --- |
+| **Windows 10/11** | x64 (Intel/AMD) | `DO.Focus_1.0.1_x64-setup.exe` (NSIS) · `DO.Focus_1.0.1_x64_en-US.msi` | `DO.Focus_1.0.1_x64-portable.zip` |
+| **Windows 11** | ARM64 (Snapdragon / Surface) | `DO.Focus_1.0.1_arm64-setup.exe` (NSIS) · `DO.Focus_1.0.1_arm64_en-US.msi` | `DO.Focus_1.0.1_arm64-portable.zip` |
+| **macOS 12+** | Apple Silicon (M1–M4, ARM64) | `DO.Focus_1.0.1_aarch64.dmg` | `DO.Focus_1.0.1_aarch64.app.zip` |
+
+Checksum verification is available via `SHA256SUMS.txt` on the release page.
+
+#### Windows Setup
+1. Run the NSIS setup wizard (recommended — per-user install, creates Start Menu entry and **DO Focus** desktop shortcut) or the `.msi` package.
+2. *(Optional)* Open **Settings** and enable **Launch DO Focus on Windows Startup**.
+
+#### macOS (Apple Silicon) Setup
+1. Open `DO.Focus_1.0.1_aarch64.dmg` and drag **DO Focus** into **Applications** (or extract `DO.Focus_1.0.1_aarch64.app.zip` into **Applications**).
+2. Because this open-source build is unsigned / unnotarized, right-click **DO Focus.app → Open** on first launch, or run:
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/DO Focus.app"
+   ```
+3. *(Optional)* Open **Settings** and enable **Launch DO Focus on Login**.
 
 ---
 

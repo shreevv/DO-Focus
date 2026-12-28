@@ -5,6 +5,20 @@ All notable changes to **DO Focus** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-28
+
+### Added
+- Native **Windows ARM64** (`aarch64-pc-windows-msvc`) build pipeline via `windows-11-arm` producing NSIS setup wizard, MSI package, and standalone portable app ZIP.
+- Native **macOS Apple Silicon (ARM64)** (`aarch64-apple-darwin`) build pipeline via `macos-latest` producing `.dmg` installation wizard and `.app.zip` bundle, tuned with `-C target-cpu=apple-m1` and Apple HIG `icon.icns`.
+- Per-platform Tauri override (`src-tauri/tauri.macos.conf.json`) using `com.dofocus.desktop` bundle identifier on macOS while keeping `com.dofocus.app` intact on Windows (zero database path migration).
+- Platform-native Settings & Sidebar copy (`Launch DO Focus on Login` / `Native macOS Notification` on macOS, `Windows` copy preserved on Windows) with live OS/architecture badge.
+- macOS Dock-click `RunEvent::Reopen` window restore handler.
+- Automated `SHA256SUMS.txt` generation and race-free multi-platform GitHub Release workflow.
+
+### Changed
+- Reduced SQLite memory footprint for fanless laptops via `PRAGMA temp_store = MEMORY;` and `PRAGMA cache_size = -2000;`.
+- Fixed `10 blocks` label wrapping in the Settings weekly target stepper (`w-20 whitespace-nowrap`).
+
 ## [1.0.0] - 2026-12-27
 
 ### Added
