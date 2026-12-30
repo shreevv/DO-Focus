@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference or build upon DO Focus in research, articles, or tooling, please cite it using the metadata below."
+title: "DO Focus"
+version: 1.0.2
+date-released: 2026-12-30
+type: software
+license: MIT
+repository-code: "https://github.com/shreevv/DO-Focus"
+url: "https://github.com/shreevv/DO-Focus"
+authors:
+  - alias: shreevv
+abstract: "A lightweight, offline-first cross-platform desktop productivity application (Windows x64, Windows ARM64, macOS Apple Silicon) built with Tauri 2, React, TypeScript, Rust, and SQLite enforcing fixed 90-minute deep focus sessions and mandatory 20-minute recovery naps."
+keywords:
+  - productivity
+  - focus-timer
+  - pomodoro
+  - ultradian-rhythm
+  - tauri
+  - rust
+  - sqlite
+  - desktop-app

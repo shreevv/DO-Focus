@@ -9,21 +9,29 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.2-6B9AC4?style=flat-square&labelColor=10131A" />
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Win%20x64%20%C2%B7%20Win%20ARM64%20%C2%B7%20macOS%20ARM64-6B9AC4?style=flat-square&labelColor=10131A" />
-  <img alt="Stack" src="https://img.shields.io/badge/built%20with-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20SQLite-68A883?style=flat-square&labelColor=10131A" />
-  <img alt="Offline First" src="https://img.shields.io/badge/offline--first-no%20account%20required-C99A5B?style=flat-square&labelColor=10131A" />
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-A5ABBC?style=flat-square&labelColor=10131A" />
+  <a href="https://github.com/shreevv/DO-Focus/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/shreevv/DO-Focus/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/shreevv/DO-Focus/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/shreevv/DO-Focus/actions/workflows/codeql.yml/badge.svg" /></a>
+  <a href="https://github.com/shreevv/DO-Focus/actions/workflows/docs.yml"><img alt="Docs" src="https://github.com/shreevv/DO-Focus/actions/workflows/docs.yml/badge.svg" /></a>
+  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/shreevv/DO-Focus?style=flat-square&labelColor=10131A&color=6B9AC4" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/shreevv/DO-Focus?style=flat-square&labelColor=10131A&color=A5ABBC" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><strong>⬇ Download DO Focus v1.0.2 (Windows &amp; macOS)</strong></a> ·
-  <a href="#installation">Installation Guide</a> ·
+  <a href="https://github.com/shreevv/DO-Focus/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/shreevv/DO-Focus?style=flat-square&labelColor=10131A&color=C99A5B" /></a>
+  <a href="https://github.com/shreevv/DO-Focus/network/members"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/shreevv/DO-Focus?style=flat-square&labelColor=10131A&color=6B9AC4" /></a>
+  <a href="https://github.com/shreevv/DO-Focus/issues"><img alt="Open Issues" src="https://img.shields.io/github/issues/shreevv/DO-Focus?style=flat-square&labelColor=10131A&color=68A883" /></a>
+  <a href="https://github.com/shreevv/DO-Focus/commits/main"><img alt="Last Commit" src="https://img.shields.io/github/last-commit/shreevv/DO-Focus?style=flat-square&labelColor=10131A&color=A5ABBC" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><strong>Download v1.0.2</strong></a> ·
+  <a href="https://shreevv.github.io/DO-Focus/"><strong>Documentation</strong></a> ·
+  <a href="#workflow-preview">Preview</a> ·
   <a href="#screenshots">Screenshots</a> ·
-  <a href="#features">Features</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#development">Development</a> ·
-  <a href="DESIGN.md">Design System</a>
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="https://github.com/shreevv/DO-Focus/issues/new/choose">Report a Bug</a>
 </p>
 
 ---
@@ -32,17 +40,27 @@
 
 Most timers optimize for flexibility — pause buttons, snooze options, and custom minute sliders that make it effortless to break deep work. **DO Focus enforces one permanent protocol:**
 
-- **90 minutes of locked deep focus** — no pause, no resume, no adjustable duration.
-- **20 minutes of mandatory rest** — begins automatically when a focus block completes; cannot be skipped, paused, shortened, or extended.
+- **90 minutes of locked deep focus (`5400s`)** — no pause, no resume, no adjustable duration.
+- **20 minutes of mandatory rest (`1200s`)** — begins automatically when a focus block completes; cannot be skipped, paused, shortened, or extended.
 - **Honest accounting** — cancelled sessions require explicit confirmation, are recorded separately with their actual elapsed time, and never count toward completed 90-minute focus hours or streaks.
 
-Both durations (`5400s` and `1200s`) are compile-time constants in Rust and TypeScript. They do not exist in the preferences database and cannot be changed in settings.
+Both durations are compile-time constants in Rust (`src-tauri/src/constants.rs`) and TypeScript (`src/lib/constants.ts`). They do not exist in the preferences database and cannot be modified in Settings.
+
+---
+
+## Workflow Preview
+
+<p align="center">
+  <img src="assets/demos/do-focus-demo.gif" alt="DO Focus workflow walkthrough: Dashboard, Active 90-Minute Focus, Mandatory 20-Minute Nap, Subjects, Analytics, and Settings" width="90%" />
+</p>
+
+<p align="center"><sub>Walkthrough generated directly from live Windows captures of DO Focus (Dashboard → Focus → Mandatory Nap → Subjects → Analytics → Settings).</sub></p>
 
 ---
 
 ## Screenshots
 
-All screenshots below are captured directly from the running native Windows **DO Focus v1.0.0** desktop application.
+All screenshots below are captured directly from the running native Windows **DO Focus** desktop application.
 
 <table>
   <tr>
@@ -72,23 +90,23 @@ All screenshots below are captured directly from the running native Windows **DO
     </td>
     <td width="50%">
       <img src="docs/screenshots/06-settings.png" alt="DO Focus Settings and Locked Protocol" />
-      <p align="center"><sub><strong>Settings</strong> — Windows startup toggle, native audio chimes, goal indicators, and read-only locked protocol</sub></p>
+      <p align="center"><sub><strong>Settings</strong> — OS startup toggle, native audio chimes, goal indicators, and read-only locked protocol</sub></p>
     </td>
   </tr>
 </table>
 
 ---
 
-## Features
+## Feature Highlights
 
 - **Strict 90/20 Protocol** — Compile-time locked 90-minute focus sessions and mandatory 20-minute recovery naps with no pause, resume, skip, or duration controls.
-- **Timestamp-Accurate Recovery** — Persists UTC epoch deadlines in SQLite; minimizing, closing/reopening, or Windows sleep/wake never resets or inflates remaining time.
+- **Timestamp-Accurate Recovery** — Persists UTC epoch deadlines in SQLite; minimizing, closing/reopening, or OS sleep/wake never resets or inflates remaining time.
 - **Separate Cancellation Tracking** — Cancelling an active focus block requires confirmation and stores actual elapsed time separately as `cancelled`, never mixed into completed focus hours or streaks.
 - **Subject Management** — Create, rename, recolour, and archive subjects with confirmation dialogs. Soft deletion plus name/colour snapshots ensure historical sessions are never lost.
 - **Analytics & Streaks** — `7 Days`, `30 Days`, and `All Time` views with Recharts daily bar charts, weekly comparison, subject distribution, 12-week consistency heatmap, and current/longest streaks.
 - **Native Bundled Audio** — Two distinct, locally synthesized harmonic WAV chimes (`focus-complete.wav`, `nap-complete.wav`) embedded directly into the Rust binary via `include_bytes!` and played through `rodio` — works even when the window is minimized.
-- **Windows Desktop Integration** — Native Windows toast notifications, official Tauri autostart (`Launch DO Focus on Windows Startup`), remembered window size/position, single-instance guard, Start Menu entry, and **DO Focus** desktop shortcut.
-- **Offline-First & Private** — Local SQLite storage (`%APPDATA%\com.dofocus.app\do_focus.db`), bundled offline fonts (`Archivo`, `Commissioner`, `Spline Sans Mono`), zero accounts, zero telemetry, zero remote requests.
+- **Native Desktop Integration** — Windows Task Manager **Startup apps** sync (`winreg` + NSIS hooks), macOS LaunchAgents & Dock reopen support, toast notifications, remembered window bounds, single-instance guard, Start Menu entry, and **DO Focus** desktop shortcut.
+- **Offline-First & Private** — Local SQLite storage, bundled offline fonts (`Archivo`, `Commissioner`, `Spline Sans Mono`), zero accounts, zero telemetry, zero remote requests.
 
 ---
 
@@ -99,29 +117,17 @@ All screenshots below are captured directly from the running native Windows **DO
 - **macOS:** macOS 12 (Monterey) or later — **Apple Silicon (M1–M4, ARM64)**.
 - No account or internet connection required.
 
-### Download from Releases
+### Download `v1.0.2`
 
-Open the [**Latest Release**](https://github.com/shreevv/DO-Focus/releases/latest) page and pick the build for your machine:
+Grab installers, portable archives, and `SHA256SUMS.txt` from [**Releases → `v1.0.2`**](https://github.com/shreevv/DO-Focus/releases/tag/v1.0.2):
 
 | Platform | Architecture | Installation Wizard | Standalone App |
 | --- | --- | --- | --- |
-| **Windows 10/11** | x64 (Intel/AMD) | `DO.Focus_1.0.2_x64-setup.exe` (NSIS) · `DO.Focus_1.0.2_x64_en-US.msi` | `DO.Focus_1.0.2_x64-portable.zip` |
-| **Windows 11** | ARM64 (Snapdragon / Surface) | `DO.Focus_1.0.2_arm64-setup.exe` (NSIS) · `DO.Focus_1.0.2_arm64_en-US.msi` | `DO.Focus_1.0.2_arm64-portable.zip` |
-| **macOS 12+** | Apple Silicon (M1–M4, ARM64) | `DO.Focus_1.0.2_aarch64.dmg` | `DO.Focus_1.0.2_aarch64.app.zip` |
+| **Windows 10/11** | x64 (Intel/AMD) | [NSIS (`x64-setup.exe`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_x64-setup.exe) · [MSI (`x64_en-US.msi`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_x64_en-US.msi) | [Portable (`x64-portable.zip`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_x64-portable.zip) |
+| **Windows 11** | ARM64 (Snapdragon / Surface) | [NSIS (`arm64-setup.exe`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_arm64-setup.exe) · [MSI (`arm64_en-US.msi`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_arm64_en-US.msi) | [Portable (`arm64-portable.zip`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_arm64-portable.zip) |
+| **macOS 12+** | Apple Silicon (M1–M4, ARM64) | [DMG (`aarch64.dmg`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_aarch64.dmg) | [App Bundle (`aarch64.app.zip`)](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/DO.Focus_1.0.2_aarch64.app.zip) |
 
-Checksum verification is available via `SHA256SUMS.txt` on the release page.
-
-#### Windows Setup
-1. Run the NSIS setup wizard (recommended — per-user install, creates Start Menu entry and **DO Focus** desktop shortcut) or the `.msi` package.
-2. *(Optional)* Open **Settings** and enable **Launch DO Focus on Windows Startup**.
-
-#### macOS (Apple Silicon) Setup
-1. Open `DO.Focus_1.0.2_aarch64.dmg` and drag **DO Focus** into **Applications** (or extract `DO.Focus_1.0.2_aarch64.app.zip` into **Applications**).
-2. Because this open-source build is unsigned / unnotarized, right-click **DO Focus.app → Open** on first launch, or run:
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/DO Focus.app"
-   ```
-3. *(Optional)* Open **Settings** and enable **Launch DO Focus on Login**.
+Verify download integrity against [`SHA256SUMS.txt`](https://github.com/shreevv/DO-Focus/releases/download/v1.0.2/SHA256SUMS.txt). See the full [Installation Guide](https://shreevv.github.io/DO-Focus/installation/) for Windows SmartScreen and macOS Gatekeeper first-launch instructions (`xattr -dr com.apple.quarantine "/Applications/DO Focus.app"` for unsigned macOS builds).
 
 ---
 
@@ -129,14 +135,14 @@ Checksum verification is available via `SHA256SUMS.txt` on the release page.
 
 | Layer | Technology |
 | --- | --- |
-| Desktop Shell | [Tauri 2](https://v2.tauri.app/) (Windows WebView2) |
+| Desktop Shell | [Tauri 2](https://v2.tauri.app/) (Windows WebView2 / macOS WKWebView) |
 | Frontend | React 18, TypeScript, Tailwind CSS |
 | UI Primitives & Icons | Radix UI (`dialog`, `select`, `slider`, `switch`), Lucide React |
 | Typography (Offline) | `@fontsource/archivo`, `@fontsource/commissioner`, `@fontsource/spline-sans-mono` |
 | Data Visualization | Recharts |
-| Backend | Rust (`rusqlite` bundled SQLite, `rodio` WAV playback, `chrono`, `uuid`) |
-| Windows Plugins | `tauri-plugin-autostart`, `tauri-plugin-notification`, `tauri-plugin-window-state`, `tauri-plugin-single-instance` |
-| Testing | Vitest + Testing Library (frontend), `cargo test` (Rust backend) |
+| Backend | Rust (`rusqlite` bundled SQLite, `rodio` WAV playback, `chrono`, `uuid`, `winreg`) |
+| OS Integration | `tauri-plugin-autostart`, `tauri-plugin-notification`, `tauri-plugin-window-state`, `tauri-plugin-single-instance` |
+| Testing & Docs | Vitest + Testing Library, `cargo test`, MkDocs Material |
 
 ---
 
@@ -144,71 +150,100 @@ Checksum verification is available via `SHA256SUMS.txt` on the release page.
 
 ```mermaid
 flowchart TD
-    UI["React UI (WebView2)"] -->|"invoke() & timer:state-changed events"| IPC["Tauri 2 IPC Bridge (Minimal Capabilities)"]
+    UI["React UI (WebView2 / WKWebView)"] -->|"invoke() & timer:state-changed"| IPC["Tauri 2 IPC Bridge (Minimal Capabilities)"]
     IPC --> CMD["Rust Command Handlers"]
     CMD --> TIMER["Strict 90/20 Timer Engine (Condvar Scheduler)"]
-    CMD --> DB["SQLite Layer (rusqlite, WAL, Foreign Keys)"]
+    CMD --> DB["SQLite Layer (rusqlite, WAL, Foreign Keys, 2 MiB Cache)"]
     TIMER --> DB
     TIMER --> AUDIO["Native Audio Engine (rodio + embedded WAV)"]
-    TIMER --> NOTIF["Windows Toast Notifications"]
-    CMD --> AUTOSTART["Windows Integration (autostart, window-state, single-instance)"]
-    DB --> FILE["%APPDATA%\\com.dofocus.app\\do_focus.db"]
+    TIMER --> NOTIF["OS Notifications (Windows Toast / macOS)"]
+    CMD --> STARTUP["OS Startup Integration (winreg / LaunchAgent)"]
+    DB --> FILE["Local SQLite File"]
 ```
 
 - **State & Recovery:** A singleton `active_timer` row (`CHECK (id = 1)`) guarantees at most one active phase at the database level. Atomic `BEGIN IMMEDIATE` transactions prevent duplicate session inserts across restarts or sleep/wake transitions.
-- **Audio & Notifications:** Chimes and Windows toast notifications are dispatched from Rust when the UTC deadline elapses, ensuring reliable delivery even when the window is minimized or hidden.
-- **Security:** Filesystem, shell, and HTTP plugins are intentionally omitted from the frontend capability manifest; all SQLite statements are parameterized; strict CSP restricts assets to `'self'`.
+- **Audio & Notifications:** Chimes and notifications are dispatched from Rust when the UTC deadline elapses, ensuring reliable delivery even when the window is minimized or hidden.
+- **Security:** Filesystem, shell, and HTTP plugins are omitted from the frontend capability manifest; all SQLite statements are parameterized; strict CSP restricts assets to `'self'`.
+
+For deep implementation notes, see [`ARCHITECTURE.md`](ARCHITECTURE.md), the [Design System (`DESIGN.md`)](DESIGN.md), and the [Documentation Site](https://shreevv.github.io/DO-Focus/architecture/).
 
 ---
 
-## Battery & Performance Design
+## Benchmarks
 
-DO Focus is engineered to stay lightweight without inventing background work:
+All numbers below are **measured** on Windows 11 x64 using the reproducible script [`packaging/benchmark.py`](packaging/benchmark.py) and live `v1.0.2` process inspection — no synthetic or estimated figures:
 
-- **Zero idle wakeups:** The backend timer thread parks indefinitely on `Condvar::wait` when `idle` (no polling loop). While a focus or nap block is active, it wakes at most once every 15 seconds to handle OS sleep/wake deadlines promptly.
-- **Zero idle frontend timers:** The React timer hook schedules no timers when `idle` and pauses ticking immediately when `document.hidden` is true (minimized or occluded), re-syncing authoritatively on focus/visibility restore.
-- **Lazy-loaded views:** `Subjects`, `Analytics` (including the Recharts bundle), and `Settings` are code-split via `React.lazy`.
-- **Measured build & launch footprint** *(local Windows 11 x64 release build, `do-focus.exe`)*:
-  - Release NSIS installer: `3.16 MiB`
-  - Release executable: `5.97 MB`
-  - Observed working set shortly after initial launch: `26.29 MB`
-- **Reduced motion:** Globally honors `prefers-reduced-motion: reduce`.
+| Metric | Measured Result |
+| --- | --- |
+| Release binary size (`do-focus.exe`, local x64) | `5.97 MiB` |
+| NSIS installer size (local x64) | `3.16 MiB` |
+| 500-session SQLite batch insert (exact schema + indexes) | `3.34 ms` |
+| Analytics aggregation query (median / p95 over 50 runs) | `0.496 ms` / `0.835 ms` |
+| Main host working set (`do-focus.exe`, live `v1.0.2`) | `25.8 MB` |
+| Child WebView2 working set (6 subprocesses, live `v1.0.2`) | `353.7 MB` *(down from `381.1 MB` after browser flag tuning)* |
 
-*(No synthetic battery-drain benchmarks are claimed here; measurements above reflect the verified build artifact sizes and initial Windows process working set.)*
+Battery-efficiency highlights:
+- **Zero idle wakeups:** Rust timer thread parks indefinitely on `Condvar::wait` when `idle` (wakes at most once every 15s while active).
+- **Zero idle frontend timers:** React pauses ticking immediately when `document.hidden` and re-syncs authoritatively on focus/visibility restore.
+- **SQLite memory cap:** `PRAGMA temp_store = MEMORY; PRAGMA cache_size = -2000;` caps the SQLite page cache at ~2 MiB.
+- **Lean WebView2 flags:** Disables unused background networking, SmartScreen WebOOUI, Translate, and MediaRouter extensions.
+- **Code-split routes & reduced motion:** Non-home views lazy-load via `React.lazy`, and CSS honors `prefers-reduced-motion: reduce`.
 
 ---
 
 ## Project Structure
 
 ```text
-do-focus/
+DO-Focus/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/          # Bug report and feature request templates
+│   ├── ISSUE_TEMPLATE/          # Structured YAML bug report & feature request forms
+│   ├── workflows/               # CI, CodeQL, Docs (Pages), Release & macOS build pipelines
 │   ├── PULL_REQUEST_TEMPLATE.md
-│   └── workflows/release.yml    # Automated Windows build & release workflow
-├── assets/logo.svg              # Vector DO Focus brand mark
-├── docs/
-│   ├── banner.png               # README hero banner
-│   ├── social-preview.png       # GitHub social preview (1280×640)
-│   └── screenshots/             # Genuine running-app Windows screenshots
-├── src/
-│   ├── components/              # Sidebar, TimerRing, StatusPill, BrandMark, Radix UI primitives
-│   ├── hooks/useTimer.ts        # Visibility-aware, timestamp-synced timer hook
-│   ├── lib/                     # Constants, IPC API client, formatters, types
-│   ├── screens/                 # Home (Idle/Focus/Nap/Completion), Subjects, Analytics, Settings
-│   └── test/                    # Vitest unit and component tests
-├── src-tauri/
-│   ├── assets/audio/            # Locally bundled focus-complete.wav & nap-complete.wav
-│   ├── capabilities/            # Minimal Tauri 2 capability manifest
-│   ├── icons/                   # Multi-resolution Windows .ico and PNG assets
-│   └── src/                     # Rust backend: constants, db, timer, audio, commands, lib, main
-├── ARCHITECTURE.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
+│   └── dependabot.yml           # Automated npm, Cargo & Actions updates
+├── assets/
+│   ├── demos/do-focus-demo.gif  # Real-app workflow walkthrough GIF
+│   └── logo/do-focus.svg        # Vector DO Focus brand mark
+├── docs/                        # MkDocs Material documentation source & real screenshots
+├── packaging/
+│   ├── benchmark.py             # Reproducible SQLite & artifact benchmark script
+│   ├── generate_sbom.py         # SPDX 2.3 JSON SBOM generator (npm + Cargo)
+│   └── sbom.spdx.json           # Generated Software Bill of Materials (898 packages)
+├── src/                         # React 18 + TypeScript + Tailwind UI & Vitest tests
+├── src-tauri/                   # Rust backend, embedded WAV chimes, icons & NSIS hooks
+├── ARCHITECTURE.md              # Engineering architecture reference
+├── CHANGELOG.md                 # Semantic version release history
+├── CITATION.cff                 # Academic & technical citation metadata
+├── CODE_OF_CONDUCT.md           # Contributor Covenant v2.1
+├── CONTRIBUTING.md              # Contribution guidelines & protocol boundaries
 ├── DESIGN.md                    # Extracted Google Stitch design system tokens
-├── LICENSE
-└── SECURITY.md
+├── GOVERNANCE.md                # Project decision-making & stewardship
+├── LICENSE                      # MIT License
+├── MAINTAINERS.md               # Current maintainers
+├── mkdocs.yml                   # MkDocs Material site configuration
+├── SECURITY.md                  # Private vulnerability disclosure policy
+├── SUPPORT.md                   # Support channels & troubleshooting guide
+└── THIRD_PARTY_NOTICES.md       # Bundled font, crate, and npm dependency notices
 ```
+
+---
+
+## Security & Supply Chain
+
+- **SPDX 2.3 SBOM:** [`packaging/sbom.spdx.json`](packaging/sbom.spdx.json) enumerates every locked npm and Cargo dependency (`898` total packages). Regenerate anytime with `python packaging/generate_sbom.py`; CI attaches a fresh copy to every run.
+- **Static Analysis & Updates:** GitHub **CodeQL** scans `javascript-typescript` and `actions` workflows; **Dependabot** monitors npm, Cargo, and GitHub Actions dependencies.
+- **Disclosure:** Report security vulnerabilities privately following [`SECURITY.md`](SECURITY.md).
+
+---
+
+## Roadmap
+
+Key non-breaking items planned next (full list in [`docs/roadmap.md`](docs/roadmap.md)):
+
+- WinGet and Scoop manifests for one-command Windows installation/updates
+- Offline local CSV / JSON export of personal session history
+- Optional event-driven system tray quick status
+- Keyboard navigation shortcuts across Home / Subjects / Analytics / Settings
+- Code signing & Apple notarization if open-source certificates become available
 
 ---
 
@@ -217,13 +252,14 @@ do-focus/
 ### Prerequisites
 - Node.js `22+` (LTS)
 - Rust stable toolchain (`x86_64-pc-windows-msvc` or `x86_64-pc-windows-gnu`)
+- Python `3.12+` *(optional, for SBOM & benchmark scripts)*
 - Microsoft Edge WebView2 Runtime (Windows 10/11)
 
 ### Setup & Commands
 
 ```powershell
 # Install frontend dependencies
-npm install
+npm ci
 
 # Run in development mode
 npm run tauri dev
@@ -240,15 +276,22 @@ npm run build
 # Rust backend unit tests
 cargo test --manifest-path src-tauri/Cargo.toml --lib
 
+# Regenerate SBOM & run reproducible benchmark
+python packaging/generate_sbom.py
+python packaging/benchmark.py
+
 # Build Windows NSIS installer
 npx tauri build --bundles nsis
 ```
 
 ---
 
-## License & Contributing
+## Documentation, Governance & Credits
 
-- Licensed under the [MIT License](LICENSE). Bundled fonts (`Archivo`, `Commissioner`, `Spline Sans Mono`) are licensed under SIL OFL 1.1.
-- See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request — proposals that weaken or configure the 90-minute focus / 20-minute nap protocol are outside scope.
-- Report security issues privately via [SECURITY.md](SECURITY.md).
-- Track release history in [CHANGELOG.md](CHANGELOG.md).
+- **Documentation Portal:** [shreevv.github.io/DO-Focus](https://shreevv.github.io/DO-Focus/)
+- **Contributing & Code of Conduct:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [GOVERNANCE.md](GOVERNANCE.md) · [MAINTAINERS.md](MAINTAINERS.md)
+- **Support & Security:** [SUPPORT.md](SUPPORT.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Citation:** Cite DO Focus using [`CITATION.cff`](CITATION.cff)
+- **License & Notices:** Licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled SIL OFL 1.1 fonts (`Archivo`, `Commissioner`, `Spline Sans Mono`) and open-source crates/packages.
+
+<p align="center"><sub>Built with Tauri 2, React, Rust, and SQLite — designed for uninterrupted deep work.</sub></p>

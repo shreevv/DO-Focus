@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a reproducible bug or unexpected behavior in DO Focus
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear, concise description of what happened.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System & Architecture
+      options:
+        - Windows 11 (x64)
+        - Windows 11 (ARM64)
+        - Windows 10 (x64)
+        - macOS (Apple Silicon ARM64)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: DO Focus Version
+      placeholder: "v1.0.2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Active Timer Phase
+      options:
+        - Idle / Dashboard
+        - Active 90-minute Focus
+        - Session Completion
+        - Mandatory 20-minute Nap
+        - N/A (Subjects / Analytics / Settings)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Launch DO Focus
+        2. Go to ...
+        3. Perform ...
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: Describe what you expected to happen and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Optional screenshots or notes (remove personal information first).

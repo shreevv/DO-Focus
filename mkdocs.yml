@@ -1,0 +1,47 @@
+site_name: DO Focus
+site_description: A lightweight, offline-first desktop productivity app enforcing 90-minute focus sessions and mandatory 20-minute recovery naps.
+site_url: https://shreevv.github.io/DO-Focus/
+repo_url: https://github.com/shreevv/DO-Focus
+repo_name: shreevv/DO-Focus
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: blue grey
+    accent: light blue
+  font:
+    text: Commissioner
+    code: Spline Sans Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Architecture: architecture.md
+  - FAQ: faq.md
+  - Roadmap: roadmap.md
+  - Changelog: changelog.md

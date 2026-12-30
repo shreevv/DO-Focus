@@ -1,0 +1,33 @@
+name: Feature Request
+description: Propose an improvement that respects DO Focus's strict 90/20 protocol
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow friction or missing capability does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the ideal behavior and why it belongs in DO Focus.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: protocol
+    attributes:
+      label: Protocol Compatibility
+      description: Confirm this request aligns with DO Focus's core contract.
+      options:
+        - label: Keeps focus sessions locked at exactly 90 minutes (no pause/resume).
+          required: true
+        - label: Keeps mandatory recovery naps locked at exactly 20 minutes (no skip/pause).
+          required: true
+        - label: Preserves offline-first local storage with no required account or telemetry.
+          required: true

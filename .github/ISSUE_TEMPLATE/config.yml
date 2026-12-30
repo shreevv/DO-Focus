@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://shreevv.github.io/DO-Focus/
+    about: Browse installation, configuration, architecture, and FAQ guides.
+  - name: Security Vulnerability
+    url: https://github.com/shreevv/DO-Focus/security/advisories/new
+    about: Report security issues privately instead of opening a public issue.
+  - name: Discussions
+    url: https://github.com/shreevv/DO-Focus/discussions
+    about: Ask questions or share ideas about deep work workflows.
