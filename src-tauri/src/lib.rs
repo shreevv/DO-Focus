@@ -4,6 +4,7 @@ mod constants;
 mod db;
 mod error;
 mod models;
+mod startup;
 mod timer;
 
 use commands::AppState;
@@ -36,6 +37,9 @@ pub fn run() {
                 .expect("Failed to resolve application data directory");
             let db_path = data_dir.join("do_focus.db");
             let db = Arc::new(Database::open(&db_path).expect("Failed to initialize SQLite database"));
+            if let Ok(prefs) = db.get_preferences() {
+                startup::ensure_registered(prefs.startup_enabled);
+            }
             let scheduler = TimerScheduler::start(app.handle().clone(), Arc::clone(&db));
 
             app.manage(AppState { db, scheduler });

@@ -5,6 +5,13 @@ All notable changes to **DO Focus** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-30
+
+### Fixed
+- **Windows Task Manager Startup apps:** Keeps `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\DO Focus` permanently registered and toggles `Explorer\StartupApproved\Run\DO Focus` (`0x02` enabled / `0x03` + FILETIME disabled) via native `startup.rs` and NSIS lifecycle hooks (`installer-hooks.nsh`), so DO Focus always remains listed in Task Manager → Startup apps (as Enabled or Disabled) and stays bidirectionally synced with Settings.
+- **Windows Task Manager Processes & identity:** Set `bundle.publisher` to `"DO Focus"` and added `bundle.copyright` so Windows `VERSIONINFO` reports consistent `CompanyName`, `ProductName`, `FileDescription`, and `LegalCopyright`.
+- **WebView2 efficiency:** Added lean `additionalBrowserArgs` (preserving Tauri defaults while disabling unused Chromium extensions, component background pages, background networking, Translate, and MediaRouter).
+
 ## [1.0.1] - 2026-12-28
 
 ### Added

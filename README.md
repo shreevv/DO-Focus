@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.1-6B9AC4?style=flat-square&labelColor=10131A" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.2-6B9AC4?style=flat-square&labelColor=10131A" />
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Win%20x64%20%C2%B7%20Win%20ARM64%20%C2%B7%20macOS%20ARM64-6B9AC4?style=flat-square&labelColor=10131A" />
   <img alt="Stack" src="https://img.shields.io/badge/built%20with-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20SQLite-68A883?style=flat-square&labelColor=10131A" />
   <img alt="Offline First" src="https://img.shields.io/badge/offline--first-no%20account%20required-C99A5B?style=flat-square&labelColor=10131A" />
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><strong>⬇ Download DO Focus v1.0.1 (Windows &amp; macOS)</strong></a> ·
+  <a href="https://github.com/shreevv/DO-Focus/releases/latest"><strong>⬇ Download DO Focus v1.0.2 (Windows &amp; macOS)</strong></a> ·
   <a href="#installation">Installation Guide</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
@@ -105,9 +105,9 @@ Open the [**Latest Release**](https://github.com/shreevv/DO-Focus/releases/lates
 
 | Platform | Architecture | Installation Wizard | Standalone App |
 | --- | --- | --- | --- |
-| **Windows 10/11** | x64 (Intel/AMD) | `DO.Focus_1.0.1_x64-setup.exe` (NSIS) · `DO.Focus_1.0.1_x64_en-US.msi` | `DO.Focus_1.0.1_x64-portable.zip` |
-| **Windows 11** | ARM64 (Snapdragon / Surface) | `DO.Focus_1.0.1_arm64-setup.exe` (NSIS) · `DO.Focus_1.0.1_arm64_en-US.msi` | `DO.Focus_1.0.1_arm64-portable.zip` |
-| **macOS 12+** | Apple Silicon (M1–M4, ARM64) | `DO.Focus_1.0.1_aarch64.dmg` | `DO.Focus_1.0.1_aarch64.app.zip` |
+| **Windows 10/11** | x64 (Intel/AMD) | `DO.Focus_1.0.2_x64-setup.exe` (NSIS) · `DO.Focus_1.0.2_x64_en-US.msi` | `DO.Focus_1.0.2_x64-portable.zip` |
+| **Windows 11** | ARM64 (Snapdragon / Surface) | `DO.Focus_1.0.2_arm64-setup.exe` (NSIS) · `DO.Focus_1.0.2_arm64_en-US.msi` | `DO.Focus_1.0.2_arm64-portable.zip` |
+| **macOS 12+** | Apple Silicon (M1–M4, ARM64) | `DO.Focus_1.0.2_aarch64.dmg` | `DO.Focus_1.0.2_aarch64.app.zip` |
 
 Checksum verification is available via `SHA256SUMS.txt` on the release page.
 
@@ -116,7 +116,7 @@ Checksum verification is available via `SHA256SUMS.txt` on the release page.
 2. *(Optional)* Open **Settings** and enable **Launch DO Focus on Windows Startup**.
 
 #### macOS (Apple Silicon) Setup
-1. Open `DO.Focus_1.0.1_aarch64.dmg` and drag **DO Focus** into **Applications** (or extract `DO.Focus_1.0.1_aarch64.app.zip` into **Applications**).
+1. Open `DO.Focus_1.0.2_aarch64.dmg` and drag **DO Focus** into **Applications** (or extract `DO.Focus_1.0.2_aarch64.app.zip` into **Applications**).
 2. Because this open-source build is unsigned / unnotarized, right-click **DO Focus.app → Open** on first launch, or run:
    ```bash
    xattr -dr com.apple.quarantine "/Applications/DO Focus.app"

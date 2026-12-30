@@ -7,6 +7,7 @@ use crate::models::{
 use crate::timer::{dispatch_events, emit_timer_snapshot, TimerScheduler};
 use std::sync::Arc;
 use tauri::{AppHandle, Manager, State};
+#[cfg(not(target_os = "windows"))]
 use tauri_plugin_autostart::ManagerExt;
 
 pub struct AppState {
@@ -146,10 +147,15 @@ pub fn get_analytics(
 
 #[tauri::command]
 pub fn get_preferences(
-    app: AppHandle,
+    #[cfg_attr(target_os = "windows", allow(unused_variables))] app: AppHandle,
     state: State<'_, AppState>,
 ) -> Result<Preferences, String> {
     let mut prefs = state.db.get_preferences().map_err(String::from)?;
+    #[cfg(target_os = "windows")]
+    if let Ok(os_enabled) = crate::startup::is_enabled() {
+        prefs.startup_enabled = os_enabled;
+    }
+    #[cfg(not(target_os = "windows"))]
     if let Ok(os_enabled) = app.autolaunch().is_enabled() {
         prefs.startup_enabled = os_enabled;
     }
@@ -158,19 +164,25 @@ pub fn get_preferences(
 
 #[tauri::command]
 pub fn update_preferences(
-    app: AppHandle,
+    #[cfg_attr(target_os = "windows", allow(unused_variables))] app: AppHandle,
     state: State<'_, AppState>,
     patch: PreferencesPatch,
 ) -> Result<Preferences, String> {
     if let Some(enable) = patch.startup_enabled {
-        let manager = app.autolaunch();
-        let res = if enable {
-            manager.enable()
-        } else {
-            manager.disable()
-        };
-        if let Err(e) = res {
-            return Err(format!("Failed to update startup setting: {e}"));
+        #[cfg(target_os = "windows")]
+        crate::startup::set_enabled(enable)?;
+
+        #[cfg(not(target_os = "windows"))]
+        {
+            let manager = app.autolaunch();
+            let res = if enable {
+                manager.enable()
+            } else {
+                manager.disable()
+            };
+            if let Err(e) = res {
+                return Err(format!("Failed to update startup setting: {e}"));
+            }
         }
     }
     state.db.update_preferences(&patch).map_err(String::from)

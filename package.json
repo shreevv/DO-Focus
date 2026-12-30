@@ -1,7 +1,7 @@
 {
   "name": "do-focus",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A lightweight desktop productivity application built around mandatory 90-minute focus sessions and 20-minute rest periods.",
   "type": "module",
   "scripts": {
